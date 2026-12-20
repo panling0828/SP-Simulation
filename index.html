@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixed coupon note · SP Simulation</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="finance.js"></script><script defer src="app.js"></script>
+</head><body>
+<main>
+<header><div class="brand"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#095b53"/><path d="M10 31V22M18 31V17M26 31V21M34 31V11" stroke="#a2eed0" stroke-width="4"/><path d="M8 17L18 10L25 14L35 6" fill="none" stroke="white" stroke-width="2"/></svg><div><h1>Fixed coupon note</h1><small>Scenario simulator</small></div></div>
+<div class="actions"><button id="undo" hidden>Undo</button><button id="clear">Clear all</button><button class="primary" id="restore">Restore example</button></div></header>
+<div class="layout">
+<aside class="panel"><h2>Note terms</h2>
+<div class="terms" id="terms"></div>
+<details class="guide"><summary>Calculation assumptions</summary>
+<p>Purchased at par. Gross cash flows exclude fees, taxes, currency conversion, issuer risk and settlement delays. This simulator does not price an early sale.</p>
+<p>Dates use calendar anniversaries clipped to month end. Daily observations use Monday to Friday, including exchange holidays. American KI uses closes and final valuation only. Intraday breaches are excluded.</p>
+<p>KO requires every stock at or above its level on the same eligible date, strictly after the non-call period and before maturity. KI requires any stock at or below its barrier. European KI is checked only at maturity.</p>
+<p>Fixed coupons use the annual rate divided by 12 per month. Partial months use elapsed weekdays for daily KO and calendar days otherwise. Accrual runs from the day after the last anniversary through the scenario date. Cash is rounded to cents at payment.</p>
+<p>At maturity, a worst performer below strike causes a loss if KI is disabled or has occurred. Redemption equals notional × worst performance ÷ strike, the cash equivalent of share delivery. Check the issuer’s terms for actual conventions.</p></details>
+</aside>
+<div class="right">
+<section id="results" aria-live="polite"></section>
+<section class="panel" id="scenario">
+<div class="row"><h2>Price scenario</h2><div class="actions"><div class="switch"><button id="quick">Quick</button><button id="timeline">Timeline</button></div><input aria-label="Scenario date" type="date" id="asof"></div></div>
+<div class="row basketTitle"><strong id="count"></strong><button id="add">+ Add underlying</button></div>
+<div class="basket"><div class="stock labels"><span>Name / ticker</span><span>Initial</span><span>Strike</span><span>Scenario</span><span></span></div><div id="stocks"></div></div>
+<div id="priorWrap" hidden><label>Earlier American KI in Quick mode<select id="prior"><option value="">Choose</option><option value="yes">Yes</option><option value="no">No</option></select></label></div>
+<div id="note"></div>
+<div id="history" hidden><div class="row"><h3 id="range"></h3><button id="early">Try early KO</button></div>
+<div id="chart"></div>
+<div id="tableWrap"><table><thead id="columns"></thead><tbody id="rows"></tbody></table></div>
+<p class="sub">Enter closes or paste a block of prices from a spreadsheet. Only observation dates and the selected date are shown.</p></div>
+</section>
+<section class="panel"><div class="row"><h2>Coupon timeline</h2><small id="unit"></small></div><div id="events"></div></section>
+</div></div>
+<footer>Illustrative scenarios only. Confirm the observation calendar and payment rules in your term sheet.</footer>
+</main></body></html>
